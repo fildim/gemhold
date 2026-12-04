@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gemhold: signing in</title>
+<style>
+  body { background: #120c0a; color: #e8b84a; font: 20px/1.5 sans-serif; text-align: center; padding: 60px 20px; }
+  p { color: #c9b9a0; }
+</style>
+</head>
+<body>
+<h1 id="title">Signing in to Gemhold…</h1>
+<p id="msg"></p>
+<script>
+// Google sends the player here after "Sign in with Google" (scripts/core/google_sign_in.gd).
+// The sign-in is in the address after "#": it goes to the game and nowhere else.
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var token = h.get("id_token") || "";
+  var state = h.get("state") || "";
+  var error = h.get("error") || "";
+  history.replaceState(null, "", location.pathname);   // keep the sign-in out of the history
+  var title = document.getElementById("title"), msg = document.getElementById("msg");
+  var m = /^p(\d{4,5})_[0-9a-f]+$/.exec(state);
+  if (m) {   // the computer or phone version waits on its own port
+    title.textContent = error ? "Sign-in did not finish" : "Signed in";
+    msg.textContent = "Go back to Gemhold now. You can close this tab.";
+    location.replace("http://127.0.0.1:" + m[1] + "/?" + new URLSearchParams({ id_token: token, state: state, error: error }).toString());
+    return;
+  }
+  if (/^[wt][0-9a-f]+$/.test(state)) {   // the browser version, on this same site: it reads localStorage
+    localStorage.setItem("gemhold_google", JSON.stringify({ id_token: token, state: state, error: error }));
+    if (state[0] === "t") {   // the game left for Google in its own tab: back to it
+      location.replace("./");
+      return;
+    }
+    title.textContent = error ? "Sign-in did not finish" : "Signed in";
+    msg.textContent = "You can close this window and go back to Gemhold.";
+    window.close();   // a popup the game opened
+    return;
+  }
+  title.textContent = "Nothing to do here";
+  msg.innerHTML = 'Open <a style="color:#e8b84a" href="./">Gemhold</a> and choose Sign in with Google.';
+})();
+</script>
+</body>
+</html>
