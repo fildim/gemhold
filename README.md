@@ -39,6 +39,10 @@ These are the free demo, with the first five lairs.
 
 Your progress saves by itself. The first lair teaches you as you play, and the **Guide** on the map explains everything else.
 
+## Links
+
+[Website](https://filthemaglin-gemhold.web.app/) · [Epic Games Store](https://store.epicgames.com/p/gemhold-0bc188) (full PC game, 15 January 2027) · [itch.io](https://filthemaglin.itch.io/gemhold) · [YouTube](https://www.youtube.com/@gemholdgame) · [Discord](https://discord.gg/ZCN6vnBUtJ) · [Privacy](https://fildim.github.io/gemhold/privacy.html)
+
 ---
 
 © Gemhold. All rights reserved. This repository holds the game's downloads and browser version; the source code is private.
